@@ -9,5 +9,36 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261216-111414-A6F2-FourManifoldTrivialFundamentalGroupUndecidable",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "state": "preparing",
+      "target_digest": "4522665494f54db73330e5c3bd51aa62aa8bac99d6dd5878e7f51933766818bc",
+      "source": {
+        "revision": "7a2a3ee1f497d831b3e94c68bc534d71a7f5bc33",
+        "path": "README.md",
+        "sha256": "a3f4a1b0ba540ebf22d7bad9b3ef857ca742f162b9433701cb440c77f81420f5",
+        "authors": [
+          "Open Problem Garden (rybu)",
+          "Stefan Friedl",
+          "Tobias Hirsch",
+          "Marc Kegel"
+        ],
+        "locator": "Open Problem Garden, node 37161, Discussion, trivial fundamental group",
+        "prior_credit": "The Garden invokes realization of finite presentations. Friedl, Hirsch and Kegel give the effective construction and the reduction."
+      },
+      "reading": {
+        "en": {
+          "statement": "No algorithm decides triviality of the fundamental group of a triangulated closed connected four-manifold.",
+          "title": "Undecidability of fundamental group triviality in dimension four",
+          "value": "Testing fundamental group triviality already gives an undecidable problem."
+        },
+        "zh": {
+          "statement": "不存在算法判定给定的闭连通四维流形三角剖分的基本群是否平凡。",
+          "title": "四维流形基本群平凡性的不可判定性",
+          "value": "仅检验基本群的平凡性就已不可判定。"
+        }
+      }
+    }
+  }
 }
