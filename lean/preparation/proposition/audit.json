@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "只排除一类运行时间上界并不充分",
+      "clause": "decision",
+      "conclusion": "结论是无法统一判断基本群的平凡性",
+      "definitions": "外层否定作用于整个判定程序存在命题",
+      "dependencies": "使用有限表示平凡性不可判定定理",
+      "hypotheses": "对闭四流形要求正反答案都正确",
+      "nonvacuity": "群表示实现归约产生真实流形实例",
+      "quantifiers": "否定存在一个覆盖全部合格输入的算法",
+      "scope_and_credit": "确立讨论中的否定判断并区分另一个构造",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "单个分支时直接恢复连通原问题",
+      "clause": "input",
+      "conclusion": "取连通分支并合取结果得到反向归约",
+      "definitions": "非空五点极大面且链接均为三球面",
+      "dependencies": "球面链接不跨分支故每个分支仍合格",
+      "hypotheses": "允许不连通时要求各分支逐个平凡",
+      "nonvacuity": "有限面邻接图允许有效计算分支",
+      "quantifiers": "每个闭四维列表都在正确性量词内",
+      "scope_and_credit": "双语约定明确交代非连通输入的处理",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "非边函数值没有参加任何约束",
+      "clause": "group",
+      "conclusion": "三角形关系使边路乘积尊重边路同伦",
+      "definitions": "每个面上经中间点的边积等于直接边",
+      "dependencies": "有限复形基本群用边路与三角关系呈现",
+      "hypotheses": "允许重复顶点故自环为幺元且反向互逆",
+      "nonvacuity": "边路群是小群，可自身作为检验群",
+      "quantifiers": "量化所有小群及所有有向顶点对标号",
+      "scope_and_credit": "检验任意群保留非交换基本群信息",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "分支分别选根，未用顶点可取幺元",
+      "clause": "trivial",
+      "conclusion": "反向用基点路径共轭各边再沿环路消去",
+      "definitions": "边标号为起点势的逆乘以终点势",
+      "dependencies": "沿闭路相邻势相消只剩单位元",
+      "hypotheses": "平凡时由基点到各点的路径积良定",
+      "nonvacuity": "非平凡环路在本身的边路群中可检测",
+      "quantifiers": "针对每个平坦标号允许各自一组顶点势",
+      "scope_and_credit": "该表述刻画群平凡性，未降为同调消失",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "49f5c6e532087ad7d07e92f676eb9b2e3ea8e5f49bac17c446966019e50e25cb",
+  "repository": "lean4human/L4H-20261216-111414-A6F2-FourManifoldTrivialFundamentalGroupUndecidable",
+  "reviewer_operation": "site-review-HMu-g062_o43HUAkzOykeYaBZcXAV7spozLDZWOIFDM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "核对不可判定结论。任意群上的平坦边标号存在顶点势，等价于每一分支的边路基本群平凡。按有限邻接关系求连通分支使其与原连通输入问题互相归约。与末项的有效构造分开核对。",
+  "source_digest": "a3f4a1b0ba540ebf22d7bad9b3ef857ca742f162b9433701cb440c77f81420f5",
+  "target_id": "proposition"
+}

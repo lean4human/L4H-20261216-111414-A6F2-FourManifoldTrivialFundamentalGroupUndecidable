@@ -1,0 +1,96 @@
+{
+  "clauses": [
+    {
+      "excerpt": "no algorithms exist",
+      "id": "decision",
+      "lean_fragment": "¬ recognize37161 4 trivial37161",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "triangulated 4-manifold",
+      "id": "input",
+      "lean_fragment": "closed37161 d (read37161 w)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "fundamental group",
+      "id": "group",
+      "lean_fragment": "∀ (G : Type) [Group G]",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "trivial",
+      "id": "trivial",
+      "lean_fragment": "f a b = (g a)⁻¹ * g b",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-7a2a3ee1f497d831b3e94c68bc534d71a7f5bc33",
+  "reading": {
+    "en": {
+      "contribution": "Testing fundamental group triviality already gives an undecidable problem.",
+      "credit": "The Garden invokes realization of finite presentations. Friedl, Hirsch and Kegel give the effective construction and the reduction.",
+      "motivation": "The fundamental group can obstruct recognition of a sphere.",
+      "statement": "No algorithm decides triviality of the fundamental group of a triangulated closed connected four-manifold.",
+      "title": "Undecidability of fundamental group triviality in dimension four"
+    },
+    "zh": {
+      "contribution": "仅检验基本群的平凡性就已不可判定。",
+      "credit": "原页使用有限表示的实现。Friedl、Hirsch 和 Kegel 给出了有效构造和归约。",
+      "motivation": "非平凡基本群可以排除球面。",
+      "statement": "不存在算法判定给定的闭连通四维流形三角剖分的基本群是否平凡。",
+      "title": "四维流形基本群平凡性的不可判定性"
+    }
+  },
+  "repository": "lean4human/L4H-20261216-111414-A6F2-FourManifoldTrivialFundamentalGroupUndecidable",
+  "review_scope": {
+    "boundary_cases": "Repeated vertices give the identity and reversal laws. A finite component decomposition is computable, so deciding the conjunction over components is equivalent to deciding connected inputs.",
+    "correspondence": {
+      "conclusion": "There is no computable predicate deciding the stated edge-label property on all promised inputs.",
+      "correspondence": "Triangle multiplication makes edge products invariant under the elementary edge-path moves. With trivial fundamental group, products from a chosen base vertex to each vertex are path independent and give g. Conversely use the edge-path group as G, labeling an edge by its class after closing with chosen paths from the base vertex. A potential g telescopes around every loop. All loop classes then vanish. This works componentwise, extending labels by the identity elsewhere.",
+      "definitions": "A code is a list of lists of natural numbers naming facets. Order and repetitions disappear on decoding. Each facet has d+1 distinct vertices. For a vertex, remove it from each incident facet to get the link. Closedness requires a nonempty pure complex and sphere links at all vertices. A move exchanges the facets containing A for those containing B. Every other facet contains neither A nor B as a subset, so the link of A is exactly the boundary of B and B is absent. Swapping A and B reverses the move. Each simplicial relabeling extends on its finite support to a permutation of the naturals. Transport all later moves by the inverse permutation to absorb relabelings into the freely labeled endpoint.",
+      "hypotheses": "Input a finite list of facets of a closed combinatorial four-manifold. On disconnected inputs require triviality on every component.",
+      "reviewer": "site-review-HMu-g062_o43HUAkzOykeYaBZcXAV7spozLDZWOIFDM",
+      "scope": "The effective construction realizes a presentation as the fundamental group of a closed four-manifold, by taking the boundary of a five-dimensional handlebody. Coupled with undecidability of triviality for finite presentations this proves the decision claim.",
+      "source_statement": "No algorithm decides triviality of the fundamental group of a triangulated closed connected four-manifold."
+    },
+    "dependencies": "Mathlib computable predicates on nested lists, finite sets of facets and reflexive transitive closure. Edge labels take values in an arbitrary small group.",
+    "domains": "Input a finite list of facets of a closed combinatorial four-manifold. On disconnected inputs require triviality on every component.",
+    "nonvacuity": "A simplex boundary has trivial group. A triangulated product of a circle and a three-sphere has infinite cyclic group.",
+    "preparer": "site-publication-7a2a3ee1f497d831b3e94c68bc534d71a7f5bc33",
+    "reviewer": "site-review-HMu-g062_o43HUAkzOykeYaBZcXAV7spozLDZWOIFDM",
+    "source_sha256": "a3f4a1b0ba540ebf22d7bad9b3ef857ca742f162b9433701cb440c77f81420f5",
+    "target_digest": "4522665494f54db73330e5c3bd51aa62aa8bac99d6dd5878e7f51933766818bc"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Open Problem Garden (rybu)",
+      "Stefan Friedl",
+      "Tobias Hirsch",
+      "Marc Kegel"
+    ],
+    "locator": "Open Problem Garden, node 37161, Discussion, trivial fundamental group",
+    "path": "README.md",
+    "prior_credit": "The Garden invokes realization of finite presentations. Friedl, Hirsch and Kegel give the effective construction and the reduction.",
+    "revision": "7a2a3ee1f497d831b3e94c68bc534d71a7f5bc33",
+    "sha256": "a3f4a1b0ba540ebf22d7bad9b3ef857ca742f162b9433701cb440c77f81420f5"
+  },
+  "source_digest": "a3f4a1b0ba540ebf22d7bad9b3ef857ca742f162b9433701cb440c77f81420f5",
+  "sources": {
+    "README.md": {
+      "sha256": "a3f4a1b0ba540ebf22d7bad9b3ef857ca742f162b9433701cb440c77f81420f5"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Algebra.Group.Defs\nimport Mathlib.Computability.RE\nimport Mathlib.Data.Finset.Union\nimport Mathlib.Data.Finset.Card\nimport Mathlib.Logic.Relation\n\nabbrev Facets37161 := Finset (Finset ℕ)\nabbrev Code37161 := List (List ℕ)\n\ndef read37161 (w : Code37161) : Facets37161 :=\n  (w.map List.toFinset).toFinset\n\ndef move37161 (d : ℕ) (K L : Facets37161) : Prop :=\n  ∃ (A B : Finset ℕ) (C : Facets37161),\n    A.Nonempty ∧ B.Nonempty ∧ Disjoint A B ∧ A.card + B.card = d + 2 ∧\n    (∀ t ∈ C, ¬ A ⊆ t ∧ ¬ B ⊆ t) ∧\n    K = C ∪ B.image (fun b => (A ∪ B).erase b) ∧\n    L = C ∪ A.image (fun a => (A ∪ B).erase a)\n\ndef sphere37161 (d : ℕ) (K : Facets37161) : Prop :=\n  ∃ s : Finset ℕ, s.card = d + 2 ∧\n    Relation.ReflTransGen (move37161 d) K (s.image fun v => s.erase v)\n\ndef closed37161 (d : ℕ) (K : Facets37161) : Prop :=\n  K.Nonempty ∧ (∀ t ∈ K, t.card = d + 1) ∧\n    ∀ v ∈ K.biUnion id, sphere37161 (d - 1)\n      ((K.filter fun t => v ∈ t).image fun t => t.erase v)\n\ndef recognize37161 (d : ℕ) (Q : Facets37161 → Prop) : Prop :=\n  ∃ p : Code37161 → Prop, ComputablePred p ∧\n    ∀ w, closed37161 d (read37161 w) → (p w ↔ Q (read37161 w))\n\ndef trivial37161 (K : Facets37161) : Prop :=\n  ∀ (G : Type) [Group G] (f : ℕ → ℕ → G),\n    (∀ t ∈ K, ∀ a ∈ t, ∀ b ∈ t, ∀ c ∈ t, f a b * f b c = f a c) →\n    ∃ g : ℕ → G, ∀ t ∈ K, ∀ a ∈ t, ∀ b ∈ t, f a b = (g a)⁻¹ * g b\n\ndef wishpool_target_prop : Prop :=\n  ¬ recognize37161 4 trivial37161",
+    "state": "preparing",
+    "target_digest": "4522665494f54db73330e5c3bd51aa62aa8bac99d6dd5878e7f51933766818bc"
+  },
+  "target_id": "proposition"
+}
