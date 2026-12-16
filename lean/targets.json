@@ -12,21 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "written-result",
-      "state": "preparing",
-      "target_digest": "4522665494f54db73330e5c3bd51aa62aa8bac99d6dd5878e7f51933766818bc",
-      "source": {
-        "revision": "7a2a3ee1f497d831b3e94c68bc534d71a7f5bc33",
-        "path": "README.md",
-        "sha256": "a3f4a1b0ba540ebf22d7bad9b3ef857ca742f162b9433701cb440c77f81420f5",
-        "authors": [
-          "Open Problem Garden (rybu)",
-          "Stefan Friedl",
-          "Tobias Hirsch",
-          "Marc Kegel"
-        ],
-        "locator": "Open Problem Garden, node 37161, Discussion, trivial fundamental group",
-        "prior_credit": "The Garden invokes realization of finite presentations. Friedl, Hirsch and Kegel give the effective construction and the reduction."
-      },
       "reading": {
         "en": {
           "statement": "No algorithm decides triviality of the fundamental group of a triangulated closed connected four-manifold.",
@@ -38,7 +23,46 @@
           "title": "四维流形基本群平凡性的不可判定性",
           "value": "仅检验基本群的平凡性就已不可判定。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "Repeated vertices give the identity and reversal laws. A finite component decomposition is computable, so deciding the conjunction over components is equivalent to deciding connected inputs.",
+        "correspondence": {
+          "conclusion": "There is no computable predicate deciding the stated edge-label property on all promised inputs.",
+          "correspondence": "Triangle multiplication makes edge products invariant under the elementary edge-path moves. With trivial fundamental group, products from a chosen base vertex to each vertex are path independent and give g. Conversely use the edge-path group as G, labeling an edge by its class after closing with chosen paths from the base vertex. A potential g telescopes around every loop. All loop classes then vanish. This works componentwise, extending labels by the identity elsewhere.",
+          "definitions": "A code is a list of lists of natural numbers naming facets. Order and repetitions disappear on decoding. Each facet has d+1 distinct vertices. For a vertex, remove it from each incident facet to get the link. Closedness requires a nonempty pure complex and sphere links at all vertices. A move exchanges the facets containing A for those containing B. Every other facet contains neither A nor B as a subset, so the link of A is exactly the boundary of B and B is absent. Swapping A and B reverses the move. Each simplicial relabeling extends on its finite support to a permutation of the naturals. Transport all later moves by the inverse permutation to absorb relabelings into the freely labeled endpoint.",
+          "hypotheses": "Input a finite list of facets of a closed combinatorial four-manifold. On disconnected inputs require triviality on every component.",
+          "reviewer": "site-review-HMu-g062_o43HUAkzOykeYaBZcXAV7spozLDZWOIFDM",
+          "scope": "The effective construction realizes a presentation as the fundamental group of a closed four-manifold, by taking the boundary of a five-dimensional handlebody. Coupled with undecidability of triviality for finite presentations this proves the decision claim.",
+          "source_statement": "No algorithm decides triviality of the fundamental group of a triangulated closed connected four-manifold."
+        },
+        "dependencies": "Mathlib computable predicates on nested lists, finite sets of facets and reflexive transitive closure. Edge labels take values in an arbitrary small group.",
+        "domains": "Input a finite list of facets of a closed combinatorial four-manifold. On disconnected inputs require triviality on every component.",
+        "evidence": {
+          "audit_sha256": "7cd7df709904dd2137d29c8f5d0444ed9cbdeb8e9439e0e37bcfb2a1d1c85d9e",
+          "owner_pull_request": 1,
+          "proposal_sha256": "49f5c6e532087ad7d07e92f676eb9b2e3ea8e5f49bac17c446966019e50e25cb"
+        },
+        "nonvacuity": "A simplex boundary has trivial group. A triangulated product of a circle and a three-sphere has infinite cyclic group.",
+        "preparer": "site-publication-7a2a3ee1f497d831b3e94c68bc534d71a7f5bc33",
+        "reviewer": "site-review-HMu-g062_o43HUAkzOykeYaBZcXAV7spozLDZWOIFDM",
+        "source_sha256": "a3f4a1b0ba540ebf22d7bad9b3ef857ca742f162b9433701cb440c77f81420f5",
+        "target_digest": "4522665494f54db73330e5c3bd51aa62aa8bac99d6dd5878e7f51933766818bc"
+      },
+      "source": {
+        "authors": [
+          "Open Problem Garden (rybu)",
+          "Stefan Friedl",
+          "Tobias Hirsch",
+          "Marc Kegel"
+        ],
+        "locator": "Open Problem Garden, node 37161, Discussion, trivial fundamental group",
+        "path": "README.md",
+        "prior_credit": "The Garden invokes realization of finite presentations. Friedl, Hirsch and Kegel give the effective construction and the reduction.",
+        "revision": "7a2a3ee1f497d831b3e94c68bc534d71a7f5bc33",
+        "sha256": "a3f4a1b0ba540ebf22d7bad9b3ef857ca742f162b9433701cb440c77f81420f5"
+      },
+      "state": "ready",
+      "target_digest": "4522665494f54db73330e5c3bd51aa62aa8bac99d6dd5878e7f51933766818bc"
     }
   }
 }
